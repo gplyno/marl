@@ -305,6 +305,53 @@
       white-space: nowrap;
     }
 
+    .context-badge {
+      height: 34px;
+      padding: 0 12px;
+      border: 1px solid #ffffff;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .context-bar {
+      width: 56px;
+      height: 6px;
+      border: 1px solid #ffffff;
+      display: block;
+      overflow: hidden;
+    }
+
+    .context-bar > span {
+      display: block;
+      height: 100%;
+      width: 100%;
+      background-color: #ffffff;
+      transition: width 0.2s ease;
+    }
+
+    .context-badge.low {
+      border-color: #ff5c5c;
+    }
+
+    .context-badge.low .context-bar {
+      border-color: #ff5c5c;
+    }
+
+    .context-badge.low .context-bar > span {
+      background-color: #ff5c5c;
+    }
+
+    @media (max-width: 640px) {
+      #context-text {
+        display: none;
+      }
+    }
+
     /* Область сообщений */
     .content-wrap {
       width: 100%;
@@ -648,6 +695,10 @@
         </div>
 
         <div class="topbar-right">
+          <div class="context-badge" id="context-badge" title="Осталось контекста в этом чате (всего 16K токенов)">
+            <span id="context-text">контекст: осталось 16K</span>
+            <span class="context-bar"><span id="context-fill"></span></span>
+          </div>
           <div class="model-badge">marl 1s</div>
           <button class="icon-btn" id="clear-chat-btn" type="button" title="Очистить">
             <svg width="14" height="14" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
@@ -710,6 +761,10 @@
       const toggleSidebarBtn = document.getElementById('toggle-sidebar-btn');
       const topbarTitleEl = document.getElementById('topbar-title');
       const clearChatBtn = document.getElementById('clear-chat-btn');
+      const contextBadgeEl = document.getElementById('context-badge');
+      const contextTextEl = document.getElementById('context-text');
+      const contextFillEl = document.getElementById('context-fill');
+      const CONTEXT_LIMIT = 16384; // токенов на один чат (llama-server: 32768 / 2 слота)
       const exportChatBtn = document.getElementById('export-chat-btn');
       const contentWrap = document.getElementById('content-wrap');
       const messagesEl = document.getElementById('messages');
@@ -735,6 +790,7 @@
           id: generateId(),
           title: 'Новый чат',
           messages: [],
+          contextUsed: null,
           createdAt: Date.now()
         };
       }
@@ -767,6 +823,39 @@
 
       function getActiveChat() {
         return state.chats.find(c => c.id === state.activeId) || state.chats[0];
+      }
+
+      // Грубая оценка токенов, если сервер не прислал usage (кириллица ~2.5-3 симв./токен).
+      function estimateTokens(text) {
+        if (!text) return 0;
+        return Math.ceil(text.length / 3.2);
+      }
+
+      function estimateChatTokens(chat) {
+        let total = 70; // system prompt
+        for (const m of chat.messages) total += estimateTokens(m.text || '') + 4;
+        return total;
+      }
+
+      function formatTok(n) {
+        if (n >= 1024) {
+          const k = n / 1024;
+          return (k >= 10 ? Math.round(k) : k.toFixed(1).replace(/\.0$/, '')) + 'K';
+        }
+        return String(n);
+      }
+
+      function updateContextBadge(overrideUsed) {
+        const chat = getActiveChat();
+        const rawUsed = typeof overrideUsed === 'number'
+          ? overrideUsed
+          : (typeof chat.contextUsed === 'number' ? chat.contextUsed : estimateChatTokens(chat));
+        const used = Math.max(0, Math.min(CONTEXT_LIMIT, Math.round(rawUsed)));
+        const left = Math.max(0, CONTEXT_LIMIT - used);
+        contextTextEl.textContent = 'контекст: осталось ' + formatTok(left);
+        contextFillEl.style.width = Math.max(0, Math.min(100, (left / CONTEXT_LIMIT) * 100)) + '%';
+        contextBadgeEl.classList.toggle('low', left < CONTEXT_LIMIT * 0.15);
+        contextBadgeEl.title = 'Осталось ' + left + ' из ' + CONTEXT_LIMIT + ' токенов контекста';
       }
 
       async function loadCrispSvg(url, targetSize) {
@@ -959,8 +1048,10 @@
               const updated = prompt('Редактировать:', msg.text);
               if (updated !== null && updated.trim()) {
                 msg.text = updated.trim();
+                chat.contextUsed = null;
                 saveState();
                 renderMessages();
+                updateContextBadge();
               }
             });
             meta.appendChild(editBtn);
@@ -972,8 +1063,10 @@
           delBtn.textContent = 'Удалить';
           delBtn.addEventListener('click', () => {
             chat.messages.splice(index, 1);
+            chat.contextUsed = null;
             saveState();
             renderMessages();
+            updateContextBadge();
           });
           meta.appendChild(delBtn);
 
@@ -1009,6 +1102,7 @@
         renderSidebar();
         renderMessages();
         renderAttachments();
+        updateContextBadge();
       }
 
       function setStreamingUI(active) {
@@ -1036,10 +1130,12 @@
 
         const bubbles = messagesEl.querySelectorAll('.message.ai .bubble');
         const bubbleEl = bubbles[bubbles.length - 1];
+        let usageTotal = null;
 
         const updateBubble = () => {
           if (bubbleEl) bubbleEl.textContent = aiMsg.text || '…';
           contentWrap.scrollTop = contentWrap.scrollHeight;
+          if (usageTotal === null) updateContextBadge(estimateChatTokens(chat));
         };
 
         activeController = new AbortController();
@@ -1064,6 +1160,9 @@
           if (!contentType.includes('text/event-stream')) {
             const data = await res.json();
             aiMsg.text = (data && data.message) || '';
+            if (data && data.usage && typeof data.usage.total_tokens === 'number') {
+              usageTotal = data.usage.total_tokens;
+            }
           } else {
             const reader = res.body.getReader();
             const decoder = new TextDecoder();
@@ -1082,6 +1181,10 @@
                 if (payload === '[DONE]') { sawDone = true; continue; }
                 try {
                   const json = JSON.parse(payload);
+                  if (json.usage && typeof json.usage.total_tokens === 'number') {
+                    usageTotal = json.usage.total_tokens;
+                    updateContextBadge(usageTotal);
+                  }
                   const choice = json.choices && json.choices[0];
                   const piece = choice && choice.delta && choice.delta.content;
                   if (piece) { aiMsg.text += piece; updateBubble(); }
@@ -1102,6 +1205,7 @@
         } finally {
           activeController = null;
           setStreamingUI(false);
+          chat.contextUsed = usageTotal !== null ? usageTotal : estimateChatTokens(chat);
           saveState();
           renderAll();
           contentWrap.scrollTop = contentWrap.scrollHeight;
@@ -1171,6 +1275,7 @@
       clearChatBtn.addEventListener('click', () => {
         const chat = getActiveChat();
         chat.messages = [];
+        chat.contextUsed = null;
         chat.title = 'Новый чат';
         saveState();
         renderAll();

@@ -96,6 +96,7 @@ module.exports = async function handler(req, res) {
         model: MODEL,
         messages,
         stream,
+        ...(stream ? { stream_options: { include_usage: true } } : {}),
         max_tokens: MAX_TOKENS,
         temperature: 0.7,
         top_p: 0.9,
@@ -123,7 +124,7 @@ module.exports = async function handler(req, res) {
     const data = await upstream.json().catch(() => null);
     clearTimeout(timeout);
     const text = (data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || '';
-    res.status(200).json({ message: text });
+    res.status(200).json({ message: text, usage: (data && data.usage) || null });
     return;
   }
 
