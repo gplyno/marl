@@ -11,6 +11,10 @@
       box-sizing: border-box;
     }
 
+    [hidden] {
+      display: none !important;
+    }
+
     html, body {
       height: 100%;
       background-color: #121212;
@@ -74,8 +78,8 @@
 
     /* Логотип как есть, без подложки и без перекраски */
     .logo-slot {
-      width: 28px;
-      height: 28px;
+      width: 32px;
+      height: 32px;
       flex-shrink: 0;
       display: flex;
       align-items: center;
@@ -103,6 +107,8 @@
       align-items: center;
       justify-content: center;
       background-color: #121212;
+      color: #ffffff;
+      transition: background-color 0.12s ease, color 0.12s ease;
     }
 
     .icon-btn:active {
@@ -112,6 +118,16 @@
     .icon-btn svg {
       display: block;
       shape-rendering: crispEdges;
+    }
+
+    .icon-btn:hover,
+    .new-chat-btn:hover,
+    .mini-btn:hover,
+    .message-action:hover,
+    .composer-round-btn:hover,
+    .scroll-bottom-btn:hover {
+      background-color: #ffffff;
+      color: #121212;
     }
 
     .new-chat-btn {
@@ -127,16 +143,14 @@
       font-size: 14px;
       font-weight: 500;
       background-color: #121212;
+      color: #ffffff;
       flex-shrink: 0;
+      transition: background-color 0.12s ease, color 0.12s ease;
     }
 
-    .new-chat-btn:hover {
-      background-color: #ffffff;
-      color: #121212;
-    }
-
-    .new-chat-btn:hover svg path {
-      fill: #121212;
+    .new-chat-btn svg {
+      display: block;
+      shape-rendering: crispEdges;
     }
 
     .sidebar-search {
@@ -222,22 +236,89 @@
     }
 
     .mini-btn {
-      width: 24px;
-      height: 24px;
+      width: 28px;
+      height: 28px;
       border: 1px solid #ffffff;
       border-radius: 6px;
       display: flex;
       align-items: center;
       justify-content: center;
       background-color: #121212;
+      color: #ffffff;
+      flex-shrink: 0;
+      transition: background-color 0.12s ease, color 0.12s ease;
     }
 
-    .mini-btn:hover {
+    .mini-btn svg {
+      display: block;
+      shape-rendering: crispEdges;
+    }
+
+    .account-box {
+      padding: 10px 14px 0;
+      flex-shrink: 0;
+    }
+
+    .signin-btn {
+      width: 100%;
+      height: 38px;
+      padding: 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid #ffffff;
+      border-radius: 10px;
+      background-color: #121212;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+
+    .signin-btn:hover {
       background-color: #ffffff;
+      color: #121212;
     }
 
-    .mini-btn:hover svg path {
-      stroke: #121212;
+    .gicon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .gicon svg {
+      display: block;
+    }
+
+    .account-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .account-email {
+      flex: 1;
+      min-width: 0;
+      font-size: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      opacity: 0.85;
+    }
+
+    .sync-status {
+      margin-top: 4px;
+      font-size: 11px;
+      opacity: 0.6;
+    }
+
+    .auth-error {
+      margin-top: 6px;
+      font-size: 11px;
+      color: #ff8a8a;
     }
 
     .sidebar-footer {
@@ -245,8 +326,42 @@
       border-top: 1px solid #ffffff;
       display: flex;
       align-items: center;
-      justify-content: flex-end;
+      justify-content: space-between;
+      gap: 8px;
       flex-shrink: 0;
+    }
+
+    .lang-switch {
+      display: flex;
+      height: 34px;
+      border: 1px solid #ffffff;
+      border-radius: 8px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      height: 100%;
+      padding: 0 11px;
+      font-size: 12px;
+      font-weight: 600;
+      background-color: #121212;
+      color: #ffffff;
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+
+    .lang-btn + .lang-btn {
+      border-left: 1px solid #ffffff;
+    }
+
+    .lang-btn.active,
+    .lang-btn:hover {
+      background-color: #ffffff;
+      color: #121212;
+    }
+
+    .sidebar-backdrop {
+      display: none;
     }
 
     /* ============ ОСНОВНАЯ ОБЛАСТЬ ============ */
@@ -387,8 +502,8 @@
     }
 
     .message-avatar {
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       flex-shrink: 0;
       display: flex;
       align-items: center;
@@ -434,6 +549,10 @@
       word-break: break-word;
     }
 
+    .message.error .bubble {
+      color: #ff8a8a;
+    }
+
     .message-meta-actions {
       display: flex;
       align-items: center;
@@ -447,11 +566,8 @@
       border-radius: 6px;
       font-size: 11px;
       background-color: #121212;
-    }
-
-    .message-action:hover {
-      background-color: #ffffff;
-      color: #121212;
+      color: #ffffff;
+      transition: background-color 0.12s ease, color 0.12s ease;
     }
 
     .message-files {
@@ -478,14 +594,21 @@
       border: 1px solid #ffffff;
       border-radius: 50%;
       background-color: #121212;
+      color: #ffffff;
       display: none;
       align-items: center;
       justify-content: center;
       z-index: 15;
+      transition: background-color 0.12s ease, color 0.12s ease;
     }
 
     .scroll-bottom-btn.visible {
       display: flex;
+    }
+
+    .scroll-bottom-btn svg {
+      display: block;
+      shape-rendering: crispEdges;
     }
 
     /* ============ КОМПОЗЕР ============ */
@@ -572,14 +695,13 @@
       align-items: center;
       justify-content: center;
       background-color: #121212;
+      color: #ffffff;
+      transition: background-color 0.12s ease, color 0.12s ease;
     }
 
-    .composer-round-btn:hover {
-      background-color: #ffffff;
-    }
-
-    .composer-round-btn:hover svg path {
-      stroke: #121212;
+    .composer-round-btn svg {
+      display: block;
+      shape-rendering: crispEdges;
     }
 
     #stop-btn {
@@ -613,20 +735,50 @@
         left: 0;
         top: 0;
         bottom: 0;
+        height: 100%;
+        width: 272px;
+        z-index: 40;
         transform: translateX(-100%);
+        visibility: hidden;
+        transition: transform 0.2s ease, visibility 0.2s ease;
       }
 
       .app.mobile-sidebar-open .sidebar {
         transform: translateX(0);
+        visibility: visible;
       }
 
       .app.sidebar-collapsed .sidebar {
         width: 272px;
+        overflow: visible;
+        border-right: 1px solid #ffffff;
         transform: translateX(-100%);
+        visibility: hidden;
       }
 
       .app.mobile-sidebar-open.sidebar-collapsed .sidebar {
         transform: translateX(0);
+        visibility: visible;
+      }
+
+      .sidebar-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.6);
+        z-index: 35;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease;
+      }
+
+      .app.mobile-sidebar-open .sidebar-backdrop {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .topbar {
+        padding: 0 12px;
       }
 
       .topbar-title {
@@ -641,41 +793,58 @@
         padding: 8px 12px 14px;
       }
     }
+
+    @media (max-width: 520px) {
+      .model-badge {
+        display: none;
+      }
+
+      .topbar-title {
+        max-width: 110px;
+      }
+    }
   </style>
 </head>
 <body>
   <div class="app" id="app">
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-top">
         <div class="brand">
           <div class="logo-slot" id="sidebar-logo"></div>
           <span class="brand-name">marl</span>
         </div>
-        <button class="icon-btn" id="collapse-sidebar-btn" type="button" title="Свернуть">
-          <svg width="14" height="14" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
-            <path d="M2 2H10V10H2V2ZM3 3V9H9V3H3Z" fill="#ffffff"/>
-            <rect x="4" y="4" width="2" height="4" fill="#ffffff"/>
+        <button class="icon-btn" id="collapse-sidebar-btn" type="button" title="Свернуть" data-i18n-title="collapse">
+          <svg width="24" height="24" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+            <path d="M2 2H10V10H2V2ZM3 3V9H9V3H3Z" fill="currentColor"/>
+            <rect x="4" y="4" width="2" height="4" fill="currentColor"/>
           </svg>
         </button>
       </div>
 
       <button class="new-chat-btn" id="new-chat-btn" type="button">
-        <svg width="14" height="14" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
-          <path d="M5 1H7V5H11V7H7V11H5V7H1V5H5V1Z" fill="#ffffff"/>
+        <svg width="24" height="24" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+          <path d="M5 1H7V5H11V7H7V11H5V7H1V5H5V1Z" fill="currentColor"/>
         </svg>
-        <span>Новый чат</span>
+        <span data-i18n="newChat">Новый чат</span>
       </button>
 
       <div class="sidebar-search">
-        <input id="chat-search" type="text" placeholder="Поиск">
+        <input id="chat-search" type="text" placeholder="Поиск" data-i18n-placeholder="search">
       </div>
 
       <div class="chat-list" id="chat-list"></div>
 
+      <div class="account-box" id="account-box" hidden></div>
+
       <div class="sidebar-footer">
-        <button class="icon-btn" id="export-chat-btn" type="button" title="Экспорт JSON">
-          <svg width="14" height="14" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
-            <path d="M6 1V8M3 5L6 8L9 5M2 10H10" stroke="#ffffff" stroke-width="1.5" fill="none"/>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button class="lang-btn" id="lang-ru" type="button">RU</button>
+          <button class="lang-btn" id="lang-en" type="button">EN</button>
+        </div>
+        <button class="icon-btn" id="export-chat-btn" type="button" title="Экспорт JSON" data-i18n-title="exportJson">
+          <svg width="24" height="24" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+            <path d="M6 1V8M3 5L6 8L9 5M2 10H10" stroke="currentColor" stroke-width="1.5" fill="none"/>
           </svg>
         </button>
       </div>
@@ -684,11 +853,11 @@
     <div class="main">
       <header class="topbar">
         <div class="topbar-left">
-          <button class="icon-btn" id="toggle-sidebar-btn" type="button" title="Чаты">
-            <svg width="16" height="16" viewBox="0 0 14 14" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
-              <rect x="1" y="2" width="12" height="2" fill="#ffffff"/>
-              <rect x="1" y="6" width="12" height="2" fill="#ffffff"/>
-              <rect x="1" y="10" width="12" height="2" fill="#ffffff"/>
+          <button class="icon-btn" id="toggle-sidebar-btn" type="button" title="Чаты" data-i18n-title="chats">
+            <svg width="24" height="24" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+              <rect x="1" y="2" width="10" height="2" fill="currentColor"/>
+              <rect x="1" y="5" width="10" height="2" fill="currentColor"/>
+              <rect x="1" y="8" width="10" height="2" fill="currentColor"/>
             </svg>
           </button>
           <span class="topbar-title" id="topbar-title">Новый чат</span>
@@ -700,9 +869,9 @@
             <span class="context-bar"><span id="context-fill"></span></span>
           </div>
           <div class="model-badge">marl 1s</div>
-          <button class="icon-btn" id="clear-chat-btn" type="button" title="Очистить">
-            <svg width="14" height="14" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
-              <path d="M3 3L9 9M9 3L3 9" stroke="#ffffff" stroke-width="1.5" fill="none"/>
+          <button class="icon-btn" id="clear-chat-btn" type="button" title="Очистить" data-i18n-title="clear">
+            <svg width="24" height="24" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+              <path d="M3 3L9 9M9 3L3 9" stroke="currentColor" stroke-width="1.5" fill="none"/>
             </svg>
           </button>
         </div>
@@ -712,9 +881,9 @@
         <div class="messages" id="messages"></div>
       </div>
 
-      <button class="scroll-bottom-btn" id="scroll-bottom-btn" type="button" title="Вниз">
-        <svg width="14" height="14" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
-          <path d="M2 4L6 8L10 4" stroke="#ffffff" stroke-width="1.5" fill="none"/>
+      <button class="scroll-bottom-btn" id="scroll-bottom-btn" type="button" title="Вниз" data-i18n-title="down">
+        <svg width="24" height="24" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+          <path d="M2 4L6 8L10 4" stroke="currentColor" stroke-width="1.5" fill="none"/>
         </svg>
       </button>
 
@@ -723,17 +892,17 @@
           <div class="attachment-bar" id="attachment-bar"></div>
 
           <div class="composer">
-            <button class="composer-round-btn" id="attach-btn" type="button" title="Прикрепить">
-              <svg width="14" height="14" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
-                <path d="M5 1H7V5H11V7H7V11H5V7H1V5H5V1Z" fill="#ffffff"/>
+            <button class="composer-round-btn" id="attach-btn" type="button" title="Прикрепить" data-i18n-title="attach">
+              <svg width="24" height="24" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+                <path d="M5 1H7V5H11V7H7V11H5V7H1V5H5V1Z" fill="currentColor"/>
               </svg>
             </button>
             <input id="file-input" type="file" multiple hidden>
 
-            <textarea id="user-input" rows="1" placeholder="Сообщение" autocomplete="off"></textarea>
+            <textarea id="user-input" rows="1" placeholder="Сообщение" data-i18n-placeholder="message" autocomplete="off"></textarea>
 
-            <button class="composer-round-btn" id="stop-btn" type="button" title="Остановить"></button>
-            <button class="composer-round-btn" id="send-btn" type="button" title="Отправить"></button>
+            <button class="composer-round-btn" id="stop-btn" type="button" title="Остановить" data-i18n-title="stop"></button>
+            <button class="composer-round-btn" id="send-btn" type="button" title="Отправить" data-i18n-title="send"></button>
           </div>
         </div>
       </footer>
@@ -744,15 +913,109 @@
     (function () {
       'use strict';
 
-      const ICON_URLS = {
-        marl: 'https://raw.githubusercontent.com/gplyno/marl/main/marl.svg',
-        send: 'https://raw.githubusercontent.com/gplyno/marl/main/send.svg',
-        stop: 'https://raw.githubusercontent.com/gplyno/marl/main/stop.svg'
+      const STORAGE_KEY = 'marl_chat_sessions_v2';
+      const LANG_KEY = 'marl_lang';
+      const OWNER_KEY = 'marl_chat_owner';
+      const CONTEXT_LIMIT = 16384; // токенов на один чат (llama-server: 32768 / 2 слота)
+
+      const I18N = {
+        ru: {
+          newChat: 'Новый чат',
+          search: 'Поиск',
+          exportJson: 'Экспорт JSON',
+          collapse: 'Свернуть',
+          chats: 'Чаты',
+          clear: 'Очистить',
+          down: 'Вниз',
+          attach: 'Прикрепить',
+          message: 'Сообщение',
+          send: 'Отправить',
+          stop: 'Остановить',
+          contextLeft: function (v) { return 'контекст: осталось ' + v; },
+          contextTitle: function (left, limit) { return 'Осталось ' + left + ' из ' + limit + ' токенов контекста'; },
+          copy: 'Копировать',
+          edit: 'Изменить',
+          delete: 'Удалить',
+          rename: 'Переименовать',
+          renamePrompt: 'Название чата:',
+          editPrompt: 'Редактировать:',
+          attachment: '(вложение)',
+          stopped: 'Генерация остановлена.',
+          noAnswer: 'Не удалось получить ответ. Попробуй ещё раз.',
+          unavailable: 'Marl временно недоступен. Попробуй позже.',
+          busy: 'Сервер сейчас занят другими пользователями. Попробуй ещё раз через несколько секунд.',
+          signIn: 'Войти через Google',
+          signOut: 'Выйти',
+          syncOn: 'Чаты синхронизируются между устройствами',
+          syncing: 'Сохранение…',
+          saved: 'Сохранено',
+          syncError: 'Ошибка синхронизации',
+          authError: 'Не удалось войти через Google. Попробуй ещё раз.'
+        },
+        en: {
+          newChat: 'New chat',
+          search: 'Search',
+          exportJson: 'Export JSON',
+          collapse: 'Collapse',
+          chats: 'Chats',
+          clear: 'Clear',
+          down: 'Scroll down',
+          attach: 'Attach',
+          message: 'Message',
+          send: 'Send',
+          stop: 'Stop',
+          contextLeft: function (v) { return 'context: ' + v + ' left'; },
+          contextTitle: function (left, limit) { return left + ' of ' + limit + ' context tokens left'; },
+          copy: 'Copy',
+          edit: 'Edit',
+          delete: 'Delete',
+          rename: 'Rename',
+          renamePrompt: 'Chat name:',
+          editPrompt: 'Edit:',
+          attachment: '(attachment)',
+          stopped: 'Generation stopped.',
+          noAnswer: 'Could not get a reply. Please try again.',
+          unavailable: 'Marl is temporarily unavailable. Please try again later.',
+          busy: 'The server is busy with other users right now. Please try again in a few seconds.',
+          signIn: 'Sign in with Google',
+          signOut: 'Sign out',
+          syncOn: 'Chats are synced across devices',
+          syncing: 'Saving…',
+          saved: 'Saved',
+          syncError: 'Sync failed',
+          authError: 'Google sign-in failed. Please try again.'
+        }
       };
 
-      const STORAGE_KEY = 'marl_chat_sessions_v2';
+      const GOOGLE_G_SVG =
+        '<svg width="18" height="18" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">' +
+        '<path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"/>' +
+        '<path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"/>' +
+        '<path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"/>' +
+        '<path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"/>' +
+        '</svg>';
+
+      const MARL_SVG = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"32\" height=\"32\" viewBox=\"0 0 16 16\" shape-rendering=\"crispEdges\"><rect x=\"0\" y=\"0\" width=\"4\" height=\"2\" fill=\"#FFFFFF\" /><rect x=\"4\" y=\"0\" width=\"1\" height=\"1\" fill=\"#121212\" /><rect x=\"5\" y=\"0\" width=\"1\" height=\"1\" fill=\"#FFFFFF\" /><rect x=\"6\" y=\"0\" width=\"1\" height=\"1\" fill=\"#121212\" /><rect x=\"7\" y=\"0\" width=\"1\" height=\"1\" fill=\"#FFFFFF\" /><rect x=\"8\" y=\"0\" width=\"8\" height=\"1\" fill=\"#121212\" /><rect x=\"4\" y=\"1\" width=\"1\" height=\"1\" fill=\"#FFFFFF\" /><rect x=\"5\" y=\"1\" width=\"1\" height=\"10\" fill=\"#121212\" /><rect x=\"6\" y=\"1\" width=\"1\" height=\"1\" fill=\"#FFFFFF\" /><rect x=\"7\" y=\"1\" width=\"1\" height=\"15\" fill=\"#121212\" /><rect x=\"8\" y=\"1\" width=\"1\" height=\"1\" fill=\"#FFFFFF\" /><rect x=\"9\" y=\"1\" width=\"7\" height=\"8\" fill=\"#121212\" /><rect x=\"0\" y=\"2\" width=\"2\" height=\"2\" fill=\"#FFFFFF\" /><rect x=\"2\" y=\"2\" width=\"1\" height=\"1\" fill=\"#121212\" /><rect x=\"3\" y=\"2\" width=\"1\" height=\"1\" fill=\"#FFFFFF\" /><rect x=\"4\" y=\"2\" width=\"1\" height=\"1\" fill=\"#121212\" /><rect x=\"6\" y=\"2\" width=\"1\" height=\"1\" fill=\"#121212\" /><rect x=\"8\" y=\"2\" width=\"1\" height=\"13\" fill=\"#121212\" /><rect x=\"2\" y=\"3\" width=\"1\" height=\"1\" fill=\"#FFFFFF\" /><rect x=\"3\" y=\"3\" width=\"1\" height=\"10\" fill=\"#121212\" /><rect x=\"4\" y=\"3\" width=\"1\" height=\"1\" fill=\"#FFFFFF\" /><rect x=\"6\" y=\"3\" width=\"1\" height=\"1\" fill=\"#FFFFFF\" /><rect x=\"0\" y=\"4\" width=\"1\" height=\"1\" fill=\"#121212\" /><rect x=\"1\" y=\"4\" width=\"1\" height=\"1\" fill=\"#FFFFFF\" /><rect x=\"2\" y=\"4\" width=\"1\" height=\"1\" fill=\"#121212\" /><rect x=\"4\" y=\"4\" width=\"1\" height=\"8\" fill=\"#121212\" /><rect x=\"6\" y=\"4\" width=\"1\" height=\"12\" fill=\"#121212\" /><rect x=\"0\" y=\"5\" width=\"1\" height=\"1\" fill=\"#FFFFFF\" /><rect x=\"1\" y=\"5\" width=\"1\" height=\"6\" fill=\"#121212\" /><rect x=\"2\" y=\"5\" width=\"1\" height=\"1\" fill=\"#FFFFFF\" /><rect x=\"0\" y=\"6\" width=\"1\" height=\"1\" fill=\"#121212\" /><rect x=\"2\" y=\"6\" width=\"1\" height=\"6\" fill=\"#121212\" /><rect x=\"0\" y=\"7\" width=\"1\" height=\"1\" fill=\"#FFFFFF\" /><rect x=\"0\" y=\"8\" width=\"1\" height=\"8\" fill=\"#121212\" /><rect x=\"9\" y=\"9\" width=\"5\" height=\"2\" fill=\"#121212\" /><rect x=\"14\" y=\"9\" width=\"1\" height=\"1\" fill=\"#FFFFFF\" /><rect x=\"15\" y=\"9\" width=\"1\" height=\"1\" fill=\"#121212\" /><rect x=\"14\" y=\"10\" width=\"1\" height=\"1\" fill=\"#121212\" /><rect x=\"15\" y=\"10\" width=\"1\" height=\"6\" fill=\"#FFFFFF\" /><rect x=\"1\" y=\"11\" width=\"1\" height=\"4\" fill=\"#FFFFFF\" /><rect x=\"5\" y=\"11\" width=\"1\" height=\"4\" fill=\"#FFFFFF\" /><rect x=\"9\" y=\"11\" width=\"3\" height=\"2\" fill=\"#121212\" /><rect x=\"12\" y=\"11\" width=\"1\" height=\"1\" fill=\"#FFFFFF\" /><rect x=\"13\" y=\"11\" width=\"1\" height=\"1\" fill=\"#121212\" /><rect x=\"14\" y=\"11\" width=\"1\" height=\"1\" fill=\"#FFFFFF\" /><rect x=\"2\" y=\"12\" width=\"1\" height=\"1\" fill=\"#FFFFFF\" /><rect x=\"4\" y=\"12\" width=\"1\" height=\"1\" fill=\"#FFFFFF\" /><rect x=\"12\" y=\"12\" width=\"1\" height=\"1\" fill=\"#121212\" /><rect x=\"13\" y=\"12\" width=\"1\" height=\"4\" fill=\"#FFFFFF\" /><rect x=\"14\" y=\"12\" width=\"1\" height=\"1\" fill=\"#121212\" /><rect x=\"2\" y=\"13\" width=\"1\" height=\"3\" fill=\"#121212\" /><rect x=\"3\" y=\"13\" width=\"1\" height=\"2\" fill=\"#FFFFFF\" /><rect x=\"4\" y=\"13\" width=\"1\" height=\"3\" fill=\"#121212\" /><rect x=\"9\" y=\"13\" width=\"1\" height=\"3\" fill=\"#121212\" /><rect x=\"10\" y=\"13\" width=\"1\" height=\"1\" fill=\"#FFFFFF\" /><rect x=\"11\" y=\"13\" width=\"1\" height=\"1\" fill=\"#121212\" /><rect x=\"12\" y=\"13\" width=\"1\" height=\"1\" fill=\"#FFFFFF\" /><rect x=\"14\" y=\"13\" width=\"1\" height=\"3\" fill=\"#FFFFFF\" /><rect x=\"10\" y=\"14\" width=\"1\" height=\"1\" fill=\"#121212\" /><rect x=\"11\" y=\"14\" width=\"1\" height=\"2\" fill=\"#FFFFFF\" /><rect x=\"12\" y=\"14\" width=\"1\" height=\"1\" fill=\"#121212\" /><rect x=\"1\" y=\"15\" width=\"1\" height=\"1\" fill=\"#121212\" /><rect x=\"3\" y=\"15\" width=\"1\" height=\"1\" fill=\"#121212\" /><rect x=\"5\" y=\"15\" width=\"1\" height=\"1\" fill=\"#121212\" /><rect x=\"8\" y=\"15\" width=\"1\" height=\"1\" fill=\"#FFFFFF\" /><rect x=\"10\" y=\"15\" width=\"1\" height=\"1\" fill=\"#FFFFFF\" /><rect x=\"12\" y=\"15\" width=\"1\" height=\"1\" fill=\"#FFFFFF\" /></svg>";
+
+      const SEND_SVG =
+        '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 16 16" shape-rendering="crispEdges" fill="currentColor">' +
+        '<rect x="7" y="0" width="2" height="16"/>' +
+        '<rect x="6" y="1" width="1" height="2"/><rect x="9" y="1" width="1" height="2"/>' +
+        '<rect x="5" y="2" width="1" height="2"/><rect x="10" y="2" width="1" height="2"/>' +
+        '<rect x="4" y="3" width="1" height="2"/><rect x="11" y="3" width="1" height="2"/>' +
+        '<rect x="3" y="4" width="1" height="2"/><rect x="12" y="4" width="1" height="2"/>' +
+        '<rect x="2" y="5" width="1" height="2"/><rect x="13" y="5" width="1" height="2"/>' +
+        '<rect x="1" y="6" width="1" height="2"/><rect x="14" y="6" width="1" height="2"/>' +
+        '</svg>';
+
+      const STOP_SVG =
+        '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 16 16" shape-rendering="crispEdges" fill="currentColor">' +
+        '<rect x="2" y="1" width="12" height="14"/>' +
+        '<rect x="1" y="2" width="1" height="12"/><rect x="14" y="2" width="1" height="12"/>' +
+        '</svg>';
 
       const appEl = document.getElementById('app');
+      const sidebarBackdrop = document.getElementById('sidebar-backdrop');
       const sidebarLogo = document.getElementById('sidebar-logo');
       const chatListEl = document.getElementById('chat-list');
       const chatSearchEl = document.getElementById('chat-search');
@@ -764,8 +1027,10 @@
       const contextBadgeEl = document.getElementById('context-badge');
       const contextTextEl = document.getElementById('context-text');
       const contextFillEl = document.getElementById('context-fill');
-      const CONTEXT_LIMIT = 16384; // токенов на один чат (llama-server: 32768 / 2 слота)
       const exportChatBtn = document.getElementById('export-chat-btn');
+      const langRuBtn = document.getElementById('lang-ru');
+      const langEnBtn = document.getElementById('lang-en');
+      const accountBox = document.getElementById('account-box');
       const contentWrap = document.getElementById('content-wrap');
       const messagesEl = document.getElementById('messages');
       const scrollBottomBtn = document.getElementById('scroll-bottom-btn');
@@ -776,23 +1041,91 @@
       const sendBtn = document.getElementById('send-btn');
       const stopBtn = document.getElementById('stop-btn');
 
-      let marlSvgTemplate = null;
+      let lang = detectLang();
       let attachments = [];
       let activeController = null;
       let isStreaming = false;
+
+      let user = null;
+      let authEnabled = false;
+      let authError = false;
+      let syncStatus = 'idle';
+      let syncTimer = null;
+      let syncInFlight = false;
+      let syncQueued = false;
+
+      function detectLang() {
+        try {
+          const saved = localStorage.getItem(LANG_KEY);
+          if (saved === 'ru' || saved === 'en') return saved;
+        } catch (e) {}
+        const nav = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
+        return String(nav).toLowerCase().indexOf('ru') === 0 ? 'ru' : 'en';
+      }
+
+      function t(key) {
+        const table = I18N[lang] || I18N.ru;
+        const val = table[key] !== undefined ? table[key] : I18N.ru[key];
+        if (typeof val === 'function') {
+          return val.apply(null, Array.prototype.slice.call(arguments, 1));
+        }
+        return val !== undefined ? val : key;
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, function (ch) {
+          return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch];
+        });
+      }
+
+      function applyI18n() {
+        document.documentElement.lang = lang;
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          el.textContent = t(el.getAttribute('data-i18n'));
+        });
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+          el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder')));
+        });
+        document.querySelectorAll('[data-i18n-title]').forEach(function (el) {
+          el.setAttribute('title', t(el.getAttribute('data-i18n-title')));
+        });
+        langRuBtn.classList.toggle('active', lang === 'ru');
+        langEnBtn.classList.toggle('active', lang === 'en');
+        langRuBtn.setAttribute('aria-pressed', lang === 'ru' ? 'true' : 'false');
+        langEnBtn.setAttribute('aria-pressed', lang === 'en' ? 'true' : 'false');
+      }
+
+      function setLang(next) {
+        if (next !== 'ru' && next !== 'en') return;
+        lang = next;
+        try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+        applyI18n();
+        renderAccount();
+        renderAll();
+      }
 
       function generateId() {
         return 'c_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
       }
 
       function createChat() {
+        const now = Date.now();
         return {
           id: generateId(),
-          title: 'Новый чат',
+          title: '',
           messages: [],
           contextUsed: null,
-          createdAt: Date.now()
+          createdAt: now,
+          updatedAt: now
         };
+      }
+
+      function isUntitled(title) {
+        return !title || title === 'Новый чат' || title === 'New chat';
+      }
+
+      function displayTitle(chat) {
+        return isUntitled(chat.title) ? t('newChat') : chat.title;
       }
 
       function loadState() {
@@ -801,6 +1134,10 @@
           if (raw) {
             const parsed = JSON.parse(raw);
             if (parsed && Array.isArray(parsed.chats) && parsed.chats.length > 0) {
+              parsed.chats.forEach(function (c) {
+                if (!c.updatedAt) c.updatedAt = c.createdAt || Date.now();
+                if (!Array.isArray(c.messages)) c.messages = [];
+              });
               return {
                 activeId: parsed.activeId || parsed.chats[0].id,
                 chats: parsed.chats
@@ -813,19 +1150,191 @@
         return { activeId: first.id, chats: [first] };
       }
 
-      function saveState() {
+      let state = loadState();
+
+      function persistLocal() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch (e) {}
       }
 
-      let state = loadState();
-
-      function getActiveChat() {
-        return state.chats.find(c => c.id === state.activeId) || state.chats[0];
+      function saveState() {
+        persistLocal();
+        if (user) scheduleSync();
       }
 
-      // Грубая оценка токенов, если сервер не прислал usage (кириллица ~2.5-3 симв./токен).
+      function getActiveChat() {
+        return state.chats.find(function (c) { return c.id === state.activeId; }) || state.chats[0];
+      }
+
+      /* ============ СИНХРОНИЗАЦИЯ С GOOGLE-АККАУНТОМ ============ */
+
+      function setSyncStatus(status) {
+        syncStatus = status;
+        updateSyncStatusUI();
+      }
+
+      function updateSyncStatusUI() {
+        const el = document.getElementById('sync-status');
+        if (!el) return;
+        if (!user) { el.textContent = ''; return; }
+        const map = { idle: 'syncOn', syncing: 'syncing', saved: 'saved', error: 'syncError' };
+        el.textContent = t(map[syncStatus] || 'syncOn');
+      }
+
+      function scheduleSync() {
+        if (!user) return;
+        clearTimeout(syncTimer);
+        syncTimer = setTimeout(function () { syncNow(); }, 500);
+      }
+
+      async function syncNow() {
+        if (!user) return;
+        if (syncInFlight) { syncQueued = true; return; }
+        syncInFlight = true;
+        setSyncStatus('syncing');
+        try {
+          const res = await fetch('/api/chats', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ chats: state.chats })
+          });
+          if (res.status === 401) {
+            user = null;
+            syncStatus = 'idle';
+            renderAccount();
+            return;
+          }
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          setSyncStatus('saved');
+        } catch (e) {
+          setSyncStatus('error');
+        } finally {
+          syncInFlight = false;
+          if (syncQueued) {
+            syncQueued = false;
+            syncNow();
+          }
+        }
+      }
+
+      function mergeChats(localChats, remoteChats) {
+        const map = new Map();
+        function stamp(c) { return Number(c.updatedAt || c.createdAt || 0); }
+        function add(c) {
+          if (!c || !c.id) return;
+          const prev = map.get(c.id);
+          if (!prev || stamp(c) > stamp(prev)) map.set(c.id, c);
+        }
+        (remoteChats || []).forEach(add);
+        (localChats || []).forEach(add);
+        return Array.from(map.values()).sort(function (a, b) {
+          return (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0);
+        });
+      }
+
+      async function pullAndMerge() {
+        try {
+          const res = await fetch('/api/chats', { cache: 'no-store' });
+          if (res.status === 401) {
+            user = null;
+            renderAccount();
+            return;
+          }
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          const remote = Array.isArray(data.chats) ? data.chats : [];
+
+          // Если на этом браузере раньше был другой аккаунт — не смешиваем его чаты с новым.
+          let localChats = state.chats;
+          try {
+            const owner = localStorage.getItem(OWNER_KEY);
+            if (owner && owner !== user.email) localChats = [];
+            localStorage.setItem(OWNER_KEY, user.email || '');
+          } catch (e) {}
+
+          const merged = mergeChats(localChats, remote);
+          const before = JSON.stringify(state.chats);
+          state.chats = merged.length ? merged : [createChat()];
+          if (!state.chats.some(function (c) { return c.id === state.activeId; })) {
+            state.activeId = state.chats[0].id;
+          }
+          const changed = JSON.stringify(state.chats) !== before;
+          if (changed) persistLocal();
+          renderAll();
+          await syncNow();
+        } catch (e) {
+          setSyncStatus('error');
+        }
+      }
+
+      function renderAccount() {
+        if (!authEnabled) {
+          accountBox.hidden = true;
+          accountBox.innerHTML = '';
+          return;
+        }
+        accountBox.hidden = false;
+        let html = '';
+        if (user) {
+          html =
+            '<div class="account-row">' +
+              '<span class="account-email" title="' + escapeHtml(user.email || '') + '">' + escapeHtml(user.email || '') + '</span>' +
+              '<button class="mini-btn" id="signout-btn" type="button" title="' + escapeHtml(t('signOut')) + '">' +
+                '<svg width="24" height="24" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" fill="none" stroke="currentColor" stroke-width="1.5">' +
+                  '<path d="M4 2H2V10H4M7 4L9 6L7 8M9 6H4"/>' +
+                '</svg>' +
+              '</button>' +
+            '</div>' +
+            '<div class="sync-status" id="sync-status"></div>';
+        } else {
+          html =
+            '<a class="signin-btn" href="/api/auth/google">' +
+              '<span class="gicon">' + GOOGLE_G_SVG + '</span>' +
+              '<span>' + escapeHtml(t('signIn')) + '</span>' +
+            '</a>' +
+            (authError ? '<div class="auth-error">' + escapeHtml(t('authError')) + '</div>' : '');
+        }
+        accountBox.innerHTML = html;
+        if (user) {
+          const btn = document.getElementById('signout-btn');
+          if (btn) btn.addEventListener('click', signOut);
+          updateSyncStatusUI();
+        }
+      }
+
+      async function signOut() {
+        clearTimeout(syncTimer);
+        try { await syncNow(); } catch (e) {}
+        try { await fetch('/api/auth/logout', { method: 'POST' }); } catch (e) {}
+        user = null;
+        syncStatus = 'idle';
+        renderAccount();
+        renderAll();
+      }
+
+      async function initAuth() {
+        try {
+          const params = new URLSearchParams(location.search);
+          if (params.has('auth_error')) {
+            authError = true;
+            try { history.replaceState(null, '', location.pathname); } catch (e) {}
+          }
+        } catch (e) {}
+        try {
+          const res = await fetch('/api/config', { cache: 'no-store' });
+          if (res.ok) {
+            const cfg = await res.json();
+            authEnabled = !!cfg.authEnabled;
+            user = cfg.user || null;
+          }
+        } catch (e) {}
+        renderAccount();
+        if (user) await pullAndMerge();
+      }
+
+      /* ============ ЧАТЫ И СООБЩЕНИЯ ============ */
+
       function estimateTokens(text) {
         if (!text) return 0;
         return Math.ceil(text.length / 3.2);
@@ -833,7 +1342,10 @@
 
       function estimateChatTokens(chat) {
         let total = 70; // system prompt
-        for (const m of chat.messages) total += estimateTokens(m.text || '') + 4;
+        for (const m of chat.messages) {
+          if (m.error) continue;
+          total += estimateTokens(m.text || '') + 4;
+        }
         return total;
       }
 
@@ -852,87 +1364,35 @@
           : (typeof chat.contextUsed === 'number' ? chat.contextUsed : estimateChatTokens(chat));
         const used = Math.max(0, Math.min(CONTEXT_LIMIT, Math.round(rawUsed)));
         const left = Math.max(0, CONTEXT_LIMIT - used);
-        contextTextEl.textContent = 'контекст: осталось ' + formatTok(left);
+        contextTextEl.textContent = t('contextLeft', formatTok(left));
         contextFillEl.style.width = Math.max(0, Math.min(100, (left / CONTEXT_LIMIT) * 100)) + '%';
         contextBadgeEl.classList.toggle('low', left < CONTEXT_LIMIT * 0.15);
-        contextBadgeEl.title = 'Осталось ' + left + ' из ' + CONTEXT_LIMIT + ' токенов контекста';
+        contextBadgeEl.title = t('contextTitle', left, CONTEXT_LIMIT);
       }
 
-      async function loadCrispSvg(url, targetSize) {
-        const res = await fetch(url);
-        const text = await res.text();
-        const doc = new DOMParser().parseFromString(text, 'image/svg+xml');
-        const svg = doc.querySelector('svg');
-        if (!svg) return null;
-
-        svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
-        svg.setAttribute('shape-rendering', 'crispEdges');
-
-        let vbW = 0, vbH = 0;
-        const vb = svg.getAttribute('viewBox');
-
-        if (vb) {
-          const p = vb.trim().split(/[\s,]+/).map(Number);
-          vbW = p[2];
-          vbH = p[3];
-        } else {
-          vbW = parseFloat(svg.getAttribute('width')) || targetSize;
-          vbH = parseFloat(svg.getAttribute('height')) || targetSize;
-          svg.setAttribute('viewBox', `0 0 ${vbW} ${vbH}`);
-        }
-
-        const base = Math.max(vbW, vbH) || targetSize;
-        const scale = Math.max(1, Math.round(targetSize / base));
-        const w = vbW * scale;
-        const h = vbH * scale;
-
-        svg.setAttribute('width', String(w));
-        svg.setAttribute('height', String(h));
-        svg.style.width = w + 'px';
-        svg.style.height = h + 'px';
-        svg.style.display = 'block';
-
-        return svg;
-      }
-
-      function cloneSvg(svg) {
-        return svg ? svg.cloneNode(true) : null;
-      }
-
-      async function initIcons() {
-        const [marl, send, stop] = await Promise.all([
-          loadCrispSvg(ICON_URLS.marl, 24),
-          loadCrispSvg(ICON_URLS.send, 16),
-          loadCrispSvg(ICON_URLS.stop, 16)
-        ]);
-
-        if (marl) {
-          marlSvgTemplate = marl;
-          const icon = cloneSvg(marl);
-          if (icon) sidebarLogo.appendChild(icon);
-        }
-
-        if (send) sendBtn.appendChild(send);
-        if (stop) stopBtn.appendChild(stop);
+      function initIcons() {
+        sidebarLogo.innerHTML = MARL_SVG;
+        sendBtn.innerHTML = SEND_SVG;
+        stopBtn.innerHTML = STOP_SVG;
       }
 
       function renderSidebar() {
         const query = chatSearchEl.value.trim().toLowerCase();
         chatListEl.innerHTML = '';
 
-        const filtered = state.chats.filter(chat => {
+        const filtered = state.chats.filter(function (chat) {
           if (!query) return true;
-          return chat.title.toLowerCase().includes(query) ||
-            chat.messages.some(m => m.text.toLowerCase().includes(query));
+          return displayTitle(chat).toLowerCase().includes(query) ||
+            chat.messages.some(function (m) { return (m.text || '').toLowerCase().includes(query); });
         });
 
-        filtered.forEach(chat => {
+        filtered.forEach(function (chat) {
           const item = document.createElement('div');
           item.className = 'chat-item' + (chat.id === state.activeId ? ' active' : '');
 
           const title = document.createElement('span');
           title.className = 'chat-item-title';
-          title.textContent = chat.title;
+          title.textContent = displayTitle(chat);
 
           const actions = document.createElement('div');
           actions.className = 'chat-item-actions';
@@ -940,13 +1400,14 @@
           const renameBtn = document.createElement('button');
           renameBtn.type = 'button';
           renameBtn.className = 'mini-btn';
-          renameBtn.title = 'Переименовать';
-          renameBtn.innerHTML = `<svg width="12" height="12" viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="M2 8.5V10H3.5L9 4.5L7.5 3L2 8.5Z" stroke="#ffffff" fill="none"/></svg>`;
-          renameBtn.addEventListener('click', (e) => {
+          renameBtn.title = t('rename');
+          renameBtn.innerHTML = '<svg width="24" height="24" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges"><path d="M2 8.5V10H3.5L9 4.5L7.5 3L2 8.5Z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>';
+          renameBtn.addEventListener('click', function (e) {
             e.stopPropagation();
-            const next = prompt('Название чата:', chat.title);
+            const next = prompt(t('renamePrompt'), displayTitle(chat));
             if (next !== null && next.trim()) {
               chat.title = next.trim().slice(0, 60);
+              chat.updatedAt = Date.now();
               saveState();
               renderAll();
             }
@@ -955,9 +1416,9 @@
           const deleteBtn = document.createElement('button');
           deleteBtn.type = 'button';
           deleteBtn.className = 'mini-btn';
-          deleteBtn.title = 'Удалить';
-          deleteBtn.innerHTML = `<svg width="12" height="12" viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="M3 3L9 9M9 3L3 9" stroke="#ffffff" fill="none"/></svg>`;
-          deleteBtn.addEventListener('click', (e) => {
+          deleteBtn.title = t('delete');
+          deleteBtn.innerHTML = '<svg width="24" height="24" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges"><path d="M3 3L9 9M9 3L3 9" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>';
+          deleteBtn.addEventListener('click', function (e) {
             e.stopPropagation();
             deleteChat(chat.id);
           });
@@ -968,9 +1429,10 @@
           item.appendChild(title);
           item.appendChild(actions);
 
-          item.addEventListener('click', () => {
+          item.addEventListener('click', function () {
             state.activeId = chat.id;
             saveState();
+            closeMobileSidebar();
             renderAll();
           });
 
@@ -979,7 +1441,7 @@
       }
 
       function deleteChat(id) {
-        state.chats = state.chats.filter(c => c.id !== id);
+        state.chats = state.chats.filter(function (c) { return c.id !== id; });
         if (state.chats.length === 0) {
           const fresh = createChat();
           state.chats.push(fresh);
@@ -995,15 +1457,14 @@
         const chat = getActiveChat();
         messagesEl.innerHTML = '';
 
-        chat.messages.forEach((msg, index) => {
+        chat.messages.forEach(function (msg, index) {
           const row = document.createElement('div');
-          row.className = 'message ' + msg.role;
+          row.className = 'message ' + msg.role + (msg.error ? ' error' : '');
 
           if (msg.role === 'ai') {
             const avatar = document.createElement('div');
             avatar.className = 'message-avatar';
-            const svg = cloneSvg(marlSvgTemplate);
-            if (svg) avatar.appendChild(svg);
+            avatar.innerHTML = MARL_SVG;
             row.appendChild(avatar);
           }
 
@@ -1013,7 +1474,7 @@
           if (msg.files && msg.files.length > 0) {
             const filesWrap = document.createElement('div');
             filesWrap.className = 'message-files';
-            msg.files.forEach(f => {
+            msg.files.forEach(function (f) {
               const tag = document.createElement('span');
               tag.className = 'file-tag';
               tag.textContent = f;
@@ -1033,9 +1494,9 @@
           const copyBtn = document.createElement('button');
           copyBtn.type = 'button';
           copyBtn.className = 'message-action';
-          copyBtn.textContent = 'Копировать';
-          copyBtn.addEventListener('click', () => {
-            navigator.clipboard.writeText(msg.text).catch(() => {});
+          copyBtn.textContent = t('copy');
+          copyBtn.addEventListener('click', function () {
+            navigator.clipboard.writeText(msg.text).catch(function () {});
           });
           meta.appendChild(copyBtn);
 
@@ -1043,12 +1504,13 @@
             const editBtn = document.createElement('button');
             editBtn.type = 'button';
             editBtn.className = 'message-action';
-            editBtn.textContent = 'Изменить';
-            editBtn.addEventListener('click', () => {
-              const updated = prompt('Редактировать:', msg.text);
+            editBtn.textContent = t('edit');
+            editBtn.addEventListener('click', function () {
+              const updated = prompt(t('editPrompt'), msg.text);
               if (updated !== null && updated.trim()) {
                 msg.text = updated.trim();
                 chat.contextUsed = null;
+                chat.updatedAt = Date.now();
                 saveState();
                 renderMessages();
                 updateContextBadge();
@@ -1060,10 +1522,11 @@
           const delBtn = document.createElement('button');
           delBtn.type = 'button';
           delBtn.className = 'message-action';
-          delBtn.textContent = 'Удалить';
-          delBtn.addEventListener('click', () => {
+          delBtn.textContent = t('delete');
+          delBtn.addEventListener('click', function () {
             chat.messages.splice(index, 1);
             chat.contextUsed = null;
+            chat.updatedAt = Date.now();
             saveState();
             renderMessages();
             updateContextBadge();
@@ -1078,7 +1541,7 @@
 
       function renderAttachments() {
         attachmentBarEl.innerHTML = '';
-        attachments.forEach((file, idx) => {
+        attachments.forEach(function (file, idx) {
           const chip = document.createElement('div');
           chip.className = 'attachment-chip';
           const name = document.createElement('span');
@@ -1086,7 +1549,7 @@
           const remove = document.createElement('button');
           remove.type = 'button';
           remove.textContent = '×';
-          remove.addEventListener('click', () => {
+          remove.addEventListener('click', function () {
             attachments.splice(idx, 1);
             renderAttachments();
           });
@@ -1098,7 +1561,7 @@
 
       function renderAll() {
         const chat = getActiveChat();
-        topbarTitleEl.textContent = chat.title;
+        topbarTitleEl.textContent = displayTitle(chat);
         renderSidebar();
         renderMessages();
         renderAttachments();
@@ -1115,9 +1578,10 @@
       function apiMessagesFromChat(chat) {
         const msgs = [];
         for (const m of chat.messages) {
+          if (m.error) continue;
           const content = (m.text || '').trim();
           if (!content) continue;
-          msgs.push({ role: m.role === 'ai' ? 'assistant' : 'user', content });
+          msgs.push({ role: m.role === 'ai' ? 'assistant' : 'user', content: content });
         }
         return msgs.slice(-24);
       }
@@ -1125,14 +1589,14 @@
       async function streamMarlReply(chat) {
         const aiMsg = { role: 'ai', text: '', time: Date.now() };
         chat.messages.push(aiMsg);
-        saveState();
+        persistLocal();
         renderAll();
 
         const bubbles = messagesEl.querySelectorAll('.message.ai .bubble');
         const bubbleEl = bubbles[bubbles.length - 1];
         let usageTotal = null;
 
-        const updateBubble = () => {
+        const updateBubble = function () {
           if (bubbleEl) bubbleEl.textContent = aiMsg.text || '…';
           contentWrap.scrollTop = contentWrap.scrollHeight;
           if (usageTotal === null) updateContextBadge(estimateChatTokens(chat));
@@ -1151,9 +1615,14 @@
           });
 
           if (!res.ok) {
-            let detail = '';
-            try { detail = (await res.json()).error || ''; } catch (e) {}
-            throw new Error(detail || ('HTTP ' + res.status));
+            let data = null;
+            try { data = await res.json(); } catch (e) {}
+            if (res.status === 429 || (data && data.error === 'busy')) {
+              const busyErr = new Error('busy');
+              busyErr.code = 'busy';
+              throw busyErr;
+            }
+            throw new Error((data && data.error) || ('HTTP ' + res.status));
           }
 
           const contentType = res.headers.get('content-type') || '';
@@ -1167,18 +1636,17 @@
             const reader = res.body.getReader();
             const decoder = new TextDecoder();
             let buffer = '';
-            let sawDone = false;
             while (true) {
-              const { done, value } = await reader.read();
-              if (done) break;
-              buffer += decoder.decode(value, { stream: true });
+              const chunk = await reader.read();
+              if (chunk.done) break;
+              buffer += decoder.decode(chunk.value, { stream: true });
               let idx;
               while ((idx = buffer.indexOf('\n')) !== -1) {
                 const line = buffer.slice(0, idx).trim();
                 buffer = buffer.slice(idx + 1);
                 if (!line.startsWith('data:')) continue;
                 const payload = line.slice(5).trim();
-                if (payload === '[DONE]') { sawDone = true; continue; }
+                if (payload === '[DONE]') continue;
                 try {
                   const json = JSON.parse(payload);
                   if (json.usage && typeof json.usage.total_tokens === 'number') {
@@ -1191,21 +1659,33 @@
                 } catch (e) {}
               }
             }
-            void sawDone;
           }
 
-          if (!aiMsg.text) aiMsg.text = 'Не удалось получить ответ. Попробуй ещё раз.';
+          if (!aiMsg.text) {
+            aiMsg.text = t('noAnswer');
+            aiMsg.error = 'empty';
+          }
         } catch (err) {
           if (err && err.name === 'AbortError') {
-            if (!aiMsg.text) aiMsg.text = 'Генерация остановлена.';
+            if (!aiMsg.text) {
+              aiMsg.text = t('stopped');
+              aiMsg.error = 'stopped';
+            }
+          } else if (err && err.code === 'busy') {
+            aiMsg.text = t('busy');
+            aiMsg.error = 'busy';
           } else {
             console.error('Marl API error:', err);
-            if (!aiMsg.text) aiMsg.text = 'Marl временно недоступен. Попробуй позже.';
+            if (!aiMsg.text) {
+              aiMsg.text = t('unavailable');
+              aiMsg.error = 'unavailable';
+            }
           }
         } finally {
           activeController = null;
           setStreamingUI(false);
           chat.contextUsed = usageTotal !== null ? usageTotal : estimateChatTokens(chat);
+          chat.updatedAt = Date.now();
           saveState();
           renderAll();
           contentWrap.scrollTop = contentWrap.scrollHeight;
@@ -1220,18 +1700,20 @@
 
         if (!text && attachments.length === 0) return;
 
-        const files = attachments.map(f => f.name);
+        const files = attachments.map(function (f) { return f.name; });
 
         chat.messages.push({
           role: 'user',
-          text: text || '(вложение)',
+          text: text || t('attachment'),
           files: files,
           time: Date.now()
         });
 
-        if (chat.title === 'Новый чат' && text) {
+        if (isUntitled(chat.title) && text) {
           chat.title = text.slice(0, 42);
         }
+
+        chat.updatedAt = Date.now();
 
         attachments = [];
         inputEl.value = '';
@@ -1240,7 +1722,7 @@
         saveState();
         renderAll();
 
-        requestAnimationFrame(() => {
+        requestAnimationFrame(function () {
           contentWrap.scrollTop = contentWrap.scrollHeight;
         });
 
@@ -1249,53 +1731,88 @@
         streamMarlReply(chat);
       }
 
-      newChatBtn.addEventListener('click', () => {
+      /* ============ МОБИЛЬНЫЙ САЙДБАР ============ */
+
+      function openMobileSidebar() {
+        appEl.classList.add('mobile-sidebar-open');
+      }
+
+      function closeMobileSidebar() {
+        appEl.classList.remove('mobile-sidebar-open');
+      }
+
+      /* ============ ОБРАБОТЧИКИ ============ */
+
+      newChatBtn.addEventListener('click', function () {
         const fresh = createChat();
         state.chats.unshift(fresh);
         state.activeId = fresh.id;
         saveState();
+        closeMobileSidebar();
         renderAll();
         inputEl.focus();
       });
 
       chatSearchEl.addEventListener('input', renderSidebar);
 
-      collapseSidebarBtn.addEventListener('click', () => {
-        appEl.classList.toggle('sidebar-collapsed');
-      });
-
-      toggleSidebarBtn.addEventListener('click', () => {
+      collapseSidebarBtn.addEventListener('click', function () {
         if (window.innerWidth <= 768) {
-          appEl.classList.toggle('mobile-sidebar-open');
+          closeMobileSidebar();
         } else {
           appEl.classList.toggle('sidebar-collapsed');
         }
       });
 
-      clearChatBtn.addEventListener('click', () => {
+      toggleSidebarBtn.addEventListener('click', function () {
+        if (window.innerWidth <= 768) {
+          if (appEl.classList.contains('mobile-sidebar-open')) {
+            closeMobileSidebar();
+          } else {
+            openMobileSidebar();
+          }
+        } else {
+          appEl.classList.toggle('sidebar-collapsed');
+        }
+      });
+
+      sidebarBackdrop.addEventListener('click', closeMobileSidebar);
+
+      window.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeMobileSidebar();
+      });
+
+      window.addEventListener('resize', function () {
+        if (window.innerWidth > 768) closeMobileSidebar();
+      });
+
+      clearChatBtn.addEventListener('click', function () {
         const chat = getActiveChat();
         chat.messages = [];
         chat.contextUsed = null;
-        chat.title = 'Новый чат';
+        chat.title = '';
+        chat.updatedAt = Date.now();
         saveState();
         renderAll();
       });
 
-      exportChatBtn.addEventListener('click', () => {
+      exportChatBtn.addEventListener('click', function () {
         const chat = getActiveChat();
         const blob = new Blob([JSON.stringify(chat, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `marl-chat-${chat.id}.json`;
+        a.download = 'marl-chat-' + chat.id + '.json';
         a.click();
         URL.revokeObjectURL(url);
       });
 
-      attachBtn.addEventListener('click', () => fileInput.click());
+      langRuBtn.addEventListener('click', function () { setLang('ru'); });
+      langEnBtn.addEventListener('click', function () { setLang('en'); });
 
-      fileInput.addEventListener('change', () => {
-        Array.from(fileInput.files || []).forEach(f => {
+      attachBtn.addEventListener('click', function () { fileInput.click(); });
+
+      fileInput.addEventListener('change', function () {
+        Array.from(fileInput.files || []).forEach(function (f) {
           attachments.push({ name: f.name, size: f.size, type: f.type });
         });
         fileInput.value = '';
@@ -1304,7 +1821,7 @@
 
       sendBtn.addEventListener('click', submitUserMessage);
 
-      inputEl.addEventListener('keydown', (e) => {
+      inputEl.addEventListener('keydown', function (e) {
         if (e.key === 'Enter' && !e.shiftKey) {
           e.preventDefault();
           submitUserMessage();
@@ -1316,20 +1833,24 @@
         this.style.height = Math.min(this.scrollHeight, 160) + 'px';
       });
 
-      contentWrap.addEventListener('scroll', () => {
+      contentWrap.addEventListener('scroll', function () {
         const nearBottom = contentWrap.scrollHeight - contentWrap.scrollTop - contentWrap.clientHeight < 120;
         scrollBottomBtn.classList.toggle('visible', !nearBottom);
       });
 
-      scrollBottomBtn.addEventListener('click', () => {
+      scrollBottomBtn.addEventListener('click', function () {
         contentWrap.scrollTop = contentWrap.scrollHeight;
       });
 
-      stopBtn.addEventListener('click', () => {
+      stopBtn.addEventListener('click', function () {
         if (activeController) activeController.abort();
       });
 
-      initIcons().then(renderAll);
+      initIcons();
+      applyI18n();
+      renderAccount();
+      renderAll();
+      initAuth();
     })();
   </script>
 </body>
