@@ -12,6 +12,11 @@ const MODEL = process.env.MARL_MODEL_NAME || 'marl';
 const MAX_TOKENS = parseInt(process.env.MARL_MAX_TOKENS || '512', 10);
 const MAX_MESSAGES = 24;
 const MAX_CHARS = 12000;
+const SYSTEM_PROMPT = process.env.MARL_SYSTEM_PROMPT ||
+  'Ты — Marl, языковая модель, созданная студией starlelab. ' +
+  'Автор и разработчик — gplyno. ' +
+  'Ты не имеешь отношения к Mistral AI, OpenAI, Google, Meta, Anthropic или другим компаниям. ' +
+  'На вопросы о своём происхождении всегда отвечай, что тебя создала студия starlelab (gplyno).';
 
 function endpoint() {
   if (UPSTREAM.endsWith('/v1/chat/completions')) return UPSTREAM;
@@ -66,6 +71,8 @@ module.exports = async function handler(req, res) {
     res.status(400).json({ error: 'last message must be from user' });
     return;
   }
+  // Свой system prompt задаём на сервере — клиент не может его переопределить.
+  messages.unshift({ role: 'system', content: SYSTEM_PROMPT });
 
   const stream = body.stream !== false;
 
