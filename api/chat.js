@@ -71,7 +71,11 @@ module.exports = async function handler(req, res) {
 
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 115000);
-  req.on('close', () => controller.abort());
+  // res 'close' срабатывает и при обрыве клиента, и после завершения ответа —
+  // отменяем апстрим только если ответ ещё не дописан.
+  res.on('close', () => {
+    if (!res.writableEnded) controller.abort();
+  });
 
   let upstream;
   try {
