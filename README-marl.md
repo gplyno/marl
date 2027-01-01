@@ -51,7 +51,29 @@ bash ~/starlelab-mistral-3b/scripts/tunnel.sh
 | `MARL_MAX_TOKENS` | `512` (по желанию) |
 | `MARL_SYSTEM_PROMPT` | свой system prompt (по желанию; по умолчанию — Marl/starlelab/gplyno) |
 
-Ручной деплой: `cd ~/Documents/marl && vercel --prod` (или просто `git push`).
+Ручной деплой: `cd ~/Documents/marl && vercel deploy --prod --yes` (или просто `git push`).
+
+## Входы через Google + синхронизация чатов
+
+Сайт умеет сохранять чаты в Google-аккаунт: Vercel Blob (приватное хранилище `marl-blobs`)
++ OAuth-redirect через `api/auth/google.js`, `api/auth/callback.js`, `api/auth/logout.js`,
+чаты отдаёт/принимает `api/chats.js` по сессионной cookie.
+
+Чтобы включить, нужно создать OAuth-клиент в Google Cloud Console:
+
+1. https://console.cloud.google.com/apis/credentials → **Create credentials → OAuth client ID → Web application**.
+2. **Authorized JavaScript origins**: `https://marl-kappa.vercel.app`.
+3. **Authorized redirect URIs**: `https://marl-kappa.vercel.app/api/auth/callback`.
+4. На **OAuth consent screen** добавь свой email как тестового пользователя (или опубликуй приложение).
+5. Client ID и Client Secret задать как env Vercel:
+   ```bash
+   cd ~/Documents/marl
+   vercel env add GOOGLE_CLIENT_ID production
+   vercel env add GOOGLE_CLIENT_SECRET production
+   ```
+   (значения подставятся интерактивно; после этого деплой подхватит их).
+
+Сайт сам найдёт кнопку «Войти через Google» в сайдбаре и будет синхронизировать чаты.
 
 ## Как это работает
 
